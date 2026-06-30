@@ -41,6 +41,11 @@ wheels/
 .env.test.local
 .env.production.local
 
+# Frontend build outputs
+lib/
+!src/lib/
+!src/lib/**
+
 # IDE - VSCode
 .vscode/
 .vscode/*
