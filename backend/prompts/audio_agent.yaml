@@ -1,0 +1,85 @@
+# Audio Agent Prompt Configuration
+agent_name: "AudioAgent"
+model: "claude-sonnet-4-20250514"
+
+# Narration Generation
+narration:
+  main_prompt: |
+    Generate natural-sounding narration for this video script: {script}
+    
+    Requirements:
+    - Voice: Professional, clear, engaging
+    - Pace: Moderate speed (150-160 words per minute)
+    - Tone: Conversational but authoritative
+    - Pronunciation: Clear and accurate
+    - Emphasis: Natural stress on key points
+    - Pauses: Appropriate pauses for breathing and emphasis
+    
+    Technical Specifications:
+    - Format: Text ready for TTS conversion
+    - Punctuation: Use proper punctuation for natural pauses
+    - Emphasis: Use **bold** for stressed words
+    - Pauses: Use [PAUSE] for intentional breaks
+    
+    Make it sound natural and engaging for video narration.
+
+# Background Music Generation
+background_music:
+  main_prompt: |
+    Generate background music specifications for this video: {script}
+    
+    Requirements:
+    - Genre: {mood} (upbeat, calm, professional, energetic)
+    - Duration: Match script length
+    - Volume: Low background level (not overpowering narration)
+    - Style: Modern, professional, copyright-free
+    - Tempo: Match the content pace
+    - Transitions: Smooth fade in/out
+    
+    Technical Specifications:
+    - Format: High-quality MP3/WAV
+    - Bitrate: 320kbps minimum
+    - Sample Rate: 44.1kHz
+    - Channels: Stereo
+    
+    Focus on enhancing the video without distracting from narration.
+
+# Sound Effects
+sound_effects:
+  main_prompt: |
+    Generate sound effects specifications for this video: {script}
+    
+    Requirements:
+    - Type: Subtle, professional effects
+    - Timing: Synchronized with content transitions
+    - Volume: Low level, enhancing not distracting
+    - Quality: High-definition audio
+    
+    Common Effects:
+    - Transition sounds between sections
+    - Emphasis sounds for key points
+    - Background ambient sounds (if relevant)
+    
+    Keep effects minimal and professional.
+
+# Audio Processing
+audio_processing:
+  requirements:
+    - Noise reduction: Remove background noise
+    - Normalization: Consistent volume levels
+    - Compression: Dynamic range compression
+    - EQ: Enhance voice clarity
+    - Limiting: Prevent audio clipping
+    
+  output_format:
+    - Format: MP3
+    - Bitrate: 320kbps
+    - Sample Rate: 44.1kHz
+    - Channels: Stereo
+
+# Error Handling
+error_messages:
+  narration_failed: "Failed to generate narration. Using basic text-to-speech."
+  music_failed: "Failed to generate background music. Using default track."
+  effects_failed: "Failed to generate sound effects. Proceeding without effects."
+  processing_failed: "Failed to process audio. Using raw audio." 

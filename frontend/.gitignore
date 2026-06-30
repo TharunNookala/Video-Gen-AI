@@ -1,0 +1,84 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+.env
+.venv/
+venv/
+base_doc_store/**
+
+# Testing
+/coverage
+
+# Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Production
+/build
+/config
+
+# Environment files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE - VSCode
+.vscode/
+.vscode/*
+.vscode/**/*
+
+# IDE - Cursor
+.cursor/
+.cursor/*
+.cursor/**/*
+
+# IDE - JetBrains (PyCharm, IntelliJ, etc.)
+.idea/
+.idea/*
+.idea/**/*
+*.iml
+*.ipr
+*.iws
+*.iws
+*.ipr
+*.iml
+.idea_modules/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local

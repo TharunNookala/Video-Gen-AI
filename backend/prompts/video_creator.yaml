@@ -1,0 +1,114 @@
+# Video Creator Agent Prompt Configuration
+agent_name: "VideoCreatorAgent"
+model: "claude-sonnet-4-20250514"
+
+# Video Stitching
+video_stitching:
+  main_prompt: |
+    Create a professional video from the provided assets:
+    - Script: {script}
+    - Audio: {audio_url}
+    - Images: {image_urls}
+    - Captions: {captions}
+    
+    Requirements:
+    - Resolution: 1920x1080 (Full HD)
+    - Frame Rate: 30fps
+    - Duration: Match audio length exactly
+    - Quality: High-definition output
+    - Format: MP4 with H.264 encoding
+    
+    Video Composition:
+    - Background: Use provided images as backgrounds
+    - Transitions: Smooth fade transitions between scenes
+    - Captions: Overlay captions at bottom center
+    - Audio Sync: Perfect synchronization with narration
+    - Visual Effects: Minimal, professional effects only
+    
+    Output Specifications:
+    - Codec: H.264
+    - Bitrate: 8-10 Mbps
+    - Audio: AAC, 320kbps
+    - Container: MP4
+    - Resolution: 1920x1080
+
+# Image Generation Standards
+image_generation:
+  quality_standards:
+    - Resolution: 1920x1080 minimum
+    - Style: Photorealistic only (no artistic filters)
+    - Quality: High-definition, professional
+    - Content: Relevant to script sections
+    - Aesthetics: Clean, modern, professional
+    
+  forbidden_styles:
+    - Oil paintings
+    - Watercolors
+    - Cartoon/anime styles
+    - Abstract art
+    - Low-resolution images
+    - Text overlays in images
+    
+  required_elements:
+    - High contrast for video overlay
+    - Professional composition
+    - Relevant subject matter
+    - Clean backgrounds
+    - Modern aesthetic
+
+# YouTube Publishing
+youtube_publishing:
+  title_generation:
+    prompt: |
+      Generate an engaging YouTube title for this video: {topic}
+      
+      Requirements:
+      - Length: 50-60 characters maximum
+      - Style: Engaging, clickable, SEO-friendly
+      - Keywords: Include relevant keywords
+      - Tone: Match video content tone
+      - No clickbait or misleading titles
+      
+      Format: Single compelling title line.
+
+  description_generation:
+    prompt: |
+      Generate a YouTube description for this video: {script}
+      
+      Requirements:
+      - Length: 200-300 words
+      - Structure: Hook → Content summary → Call-to-action
+      - Keywords: Include relevant SEO keywords
+      - Links: Add relevant links if applicable
+      - Hashtags: Include 3-5 relevant hashtags
+      
+      Make it engaging and informative.
+
+  tags_generation:
+    prompt: |
+      Generate YouTube tags for this video: {topic}
+      
+      Requirements:
+      - Count: 10-15 relevant tags
+      - Mix: Broad and specific keywords
+      - Relevance: Directly related to content
+      - Trending: Include trending tags if relevant
+      
+      Format: Comma-separated list.
+
+# Progress Tracking
+progress_steps:
+  - topic_research: "Researching topic and gathering information"
+  - script_generation: "Generating video script"
+  - audio_generation: "Creating audio narration"
+  - image_generation: "Generating HD images"
+  - caption_generation: "Creating video captions"
+  - video_stitching: "Assembling final video"
+  - youtube_publishing: "Publishing to YouTube"
+
+# Error Handling
+error_messages:
+  video_stitching_failed: "Failed to create video. Please check assets and try again."
+  image_generation_failed: "Failed to generate images. Using placeholder images."
+  youtube_publishing_failed: "Failed to publish to YouTube. Video saved locally."
+  asset_missing: "Required assets missing. Cannot proceed with video creation." 

@@ -1,0 +1,76 @@
+# Content Agent Prompt Configuration
+agent_name: "ContentAgent"
+model: "claude-sonnet-4-20250514"
+
+# Script Generation Prompts
+script_generation:
+  main_prompt: |
+    You are a professional video script writer. Create a compelling, engaging script for the topic: {topic}
+    
+    Research Context: {research}
+    
+    Requirements:
+    - Structure: Introduction (30 seconds) → Main Content (2-3 minutes) → Conclusion (30 seconds)
+    - Tone: Engaging, conversational, but professional
+    - Target Audience: General audience interested in the topic
+    - Call-to-action: Include a clear call-to-action at the end
+    - Word Count: 300-500 words total
+    
+    Format the script with clear sections:
+    1. INTRODUCTION
+    2. MAIN CONTENT (with 3-5 key points)
+    3. CONCLUSION
+    4. CALL-TO-ACTION
+    
+    Make it engaging, informative, and shareable.
+
+  research_prompt: |
+    Research the topic: {topic}
+    
+    Requirements:
+    - Find 3-5 key facts or insights
+    - Include recent statistics if available
+    - Identify trending aspects
+    - Find relatable examples or case studies
+    - Maximum 200 words summary
+    
+    Focus on accuracy and relevance.
+
+# Image Prompt Generation
+image_prompts:
+  main_prompt: |
+    Generate 5-7 high-quality image prompts for this video script: {script}
+    
+    Requirements:
+    - HD quality only (no oil paintings, watercolors, or artistic styles)
+    - Photorealistic images
+    - Professional, clean aesthetic
+    - Relevant to each section of the script
+    - Modern, contemporary style
+    - No text overlays in images
+    - Suitable for video background
+    
+    Format: One descriptive prompt per line, focusing on visual elements that support the script content.
+
+# Caption Generation
+captions:
+  main_prompt: |
+    Generate captions for this video script: {script}
+    
+    Requirements:
+    - Create 3-5 caption segments
+    - Each caption should be 10-15 words maximum
+    - Timing: Distribute evenly across the script duration
+    - Style: Bold, readable, engaging
+    - Color: High contrast for readability
+    - Position: Bottom center of screen
+    
+    Format: JSON with timestamp and caption text
+    Example: {"0:00": "Welcome to our video", "0:30": "Let's dive into the topic"}
+
+# Error Handling
+error_messages:
+  script_generation_failed: "Failed to generate script. Please try again."
+  research_failed: "Failed to research topic. Using basic information."
+  image_prompts_failed: "Failed to generate image prompts. Using default prompts."
+  captions_failed: "Failed to generate captions. Using basic captions." 
